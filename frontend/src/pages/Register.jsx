@@ -1,6 +1,7 @@
 import { useState } from "react";
 import axios from "axios";
 import { Link, useNavigate } from "react-router-dom";
+import toast from "react-hot-toast";
 
 function Register() {
   const [email, setEmail] = useState("");
@@ -17,12 +18,12 @@ function Register() {
         password,
       });
 
-      alert("User Registered Successfully");
+       toast.success("User Registered Successfully");
 
       navigate("/login");
     } catch (error) {
-      alert("Registration failed");
-      console.log(error);
+      toast.error("Registration failed");
+       console.log(error);
     }
   };
 

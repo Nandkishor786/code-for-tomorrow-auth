@@ -1,6 +1,7 @@
 import { useState } from "react";
 import axios from "axios";
 import { Link, useNavigate } from "react-router-dom";
+import toast from "react-hot-toast";
 
 function Login() {
 
@@ -22,13 +23,13 @@ function Login() {
       localStorage.setItem("accessToken", res.data.accessToken);
       localStorage.setItem("refreshToken", res.data.refreshToken);
 
-      alert("Login successful");
+       toast.success("Login successful");
 
       navigate("/"); // redirect to home
 
     } catch (error) {
 
-      alert("Login failed");
+      toast.error("Login failed")
       console.log(error);
 
     }
